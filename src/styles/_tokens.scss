@@ -1,0 +1,70 @@
+// ==========================================================================
+// DESIGN SYSTEM TOKENS — YOGI BISHT PORTFOLIO
+// ==========================================================================
+
+:root {
+  // Colors — Dark Editorial Palette
+  --color-bg-primary: #0a0a0a;
+  --color-bg-secondary: #141414;
+  --color-bg-surface: #1a1a1a;
+  --color-bg-elevated: #222222;
+
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a0a0a0;
+  --color-text-muted: #6b6b6b;
+
+  --color-border-subtle: #292929;
+  --color-border-strong: #3d3d3d;
+
+  // Single Signature Accent — Electric Lime (CTAs, active dots, highlights)
+  --color-accent: #ceff1a;
+  --color-accent-hover: #b8e612;
+  --color-accent-ink: #0a0a0a;
+
+  // Typography (Linked via next/font CSS variables in layout.tsx)
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  // Fluid Type Scale
+  --text-hero: clamp(3rem, 7.5vw, 7.5rem);
+  --text-h1: clamp(2.5rem, 5.5vw, 5.25rem);
+  --text-h2: clamp(1.875rem, 3.8vw, 3.5rem);
+  --text-h3: clamp(1.375rem, 2.2vw, 2rem);
+  --text-body-lg: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  // Spacing Scale
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6.5rem;
+  --space-section: clamp(5rem, 10vw, 9.5rem);
+
+  // Layout
+  --container-max: 1380px;
+  --container-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-height: 76px;
+
+  // Radii & Borders
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  // Motion Easings (Matched with GSAP power3/expo)
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  // Z-Index Layers
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 50;
+  --z-drawer: 80;
+  --z-cursor: 100;
+}

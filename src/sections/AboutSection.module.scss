@@ -1,0 +1,118 @@
+@use '../styles/mixins' as *;
+
+.about {
+  @include section-padding;
+
+  position: relative;
+}
+
+.inner {
+  @include container;
+}
+
+.header {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-secondary);
+}
+
+.portraitImage {
+  object-fit: cover;
+  object-position: center 32%;
+  filter: contrast(1.05) saturate(0.82) brightness(0.92);
+}
+
+.portraitTint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(18, 36, 40, 0.24) 0%,
+    rgba(10, 10, 10, 0.32) 100%
+  );
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 62ch;
+}
+
+.bio p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: 1.8;
+
+  &:first-child {
+    color: var(--color-text-primary);
+    font-size: var(--text-body-lg);
+  }
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-md);
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.metaItem dt {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.metaItem dd {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+@include respond-above($bp-sm) {
+  .meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+}
+
+@include respond-above($bp-lg) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(3rem, 5vw, 6rem);
+  }
+
+  .portrait {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-md));
+  }
+}
